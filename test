@@ -1492,7 +1492,8 @@ end
 local InputBindings = {}
 
 function InputBindings.install(environment, inputService)
-	local globals = environment.getgenv()
+	environment = environment or {}
+	local globals = (environment.getgenv and environment.getgenv()) or (getgenv and getgenv()) or _G
 	local enum = environment.Enum or Enum
 	local mouse = {
 		MouseButton1 = enum.UserInputType.MouseButton1,
